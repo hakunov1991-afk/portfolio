@@ -182,12 +182,4 @@
   var h = location.hash.replace('#', '');
   show(items.some(function (i) { return i.id === h; }) ? h : 'about', false);
 
-  /* тема: светлая или тёмная, помнится в браузере */
-  var root = document.documentElement;
-  function setTheme(t) { root.setAttribute('data-theme', t); document.querySelectorAll('.theme').forEach(function (b) { b.setAttribute('aria-pressed', t === 'dark'); b.setAttribute('aria-label', t === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'); }); }
-  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  setTheme(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  document.querySelectorAll('.theme').forEach(function (b) {
-    b.addEventListener('click', function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setTheme(t); try { localStorage.setItem('theme', t); } catch (e) {} });
-  });
 })();
